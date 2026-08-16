@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Language" content="pt-BR">
+    <meta name="google" content="notranslate">
+    <title>Prato Possível</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <!-- BUILD_EASY_DATA:eyJlbGVtZW50cyI6W3siaWQiOiJlbF8xNzg2OTAxMDgyNzI5X3J1MDVncXhyOSIsInR5cGUiOiJzZWN0aW9uIiwiY29udGVudCI6IiIsInN0eWxlcyI6eyJhbmltYXRpb24iOiJub25lIn0sInNlY3Rpb25EYXRhIjp7ImJhY2tncm91bmRDb2xvciI6IiNmMWU3ZDciLCJwYWRkaW5nVG9wIjoiMjRweCIsInBhZGRpbmdCb3R0b20iOiIyNHB4IiwicGFkZGluZ0xlZnQiOiIxNnB4IiwicGFkZGluZ1JpZ2h0IjoiMTZweCJ9LCJjaGlsZHJlbiI6W3siaWQiOiJlbF8xNzg2OTAxMTE3MTg4X3prcHk1aHRzbiIsInR5cGUiOiJoZWFkaW5nIiwiY29udGVudCI6IlNldSBmaWxobyBuw6NvIHByZWNpc2EgYWNlaXRhciB1bSBwcmF0byBjb21wbGV0YW1lbnRlIG5vdm8gcGFyYSBjb21lw6dhciBhIGNvbWVyIG1lbGhvciIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjI4cHgiLCJmb250V2VpZ2h0IjoiNzAwIiwidGV4dENvbG9yIjoiIzFhMWEyZSIsInRleHRBbGlnbiI6ImNlbnRlciIsInBhZGRpbmciOiIxcHgiLCJhbmltYXRpb24iOiJub25lIn19LHsiaWQiOiJlbF8xNzg2OTAxMTMwMjc5XzcwMjJnaTJ6dSIsInR5cGUiOiJpbWFnZSIsImNvbnRlbnQiOiIiLCJzdHlsZXMiOnsid2lkdGgiOiI4MCUiLCJoZWlnaHQiOiJhdXRvIiwiYm9yZGVyUmFkaXVzIjoiOHB4IiwiYW5pbWF0aW9uIjoibm9uZSJ9LCJzcmMiOiJodHRwczovL3B1Yi1lMWY1ZmRjNDViNjc0MjYxYjJjY2RhN2IyODRhZmJiOS5yMi5kZXYvaW1hZ2VzL2JlNWQ3Yjk5LTRlMjMtNDA3Yy1hNDVlLTdhYzVkNzE4ZjZiNS8xNzg2OTAxMTQ2XzgwMmVlZWJjNzM3MC53ZWJwIn0seyJpZCI6ImVsXzE3ODY5MDExNTIyMzFfZTFwOXFtb3ZlIiwidHlwZSI6InRleHQiLCJjb250ZW50IjoiRGVzY3VicmEgY29tbyBwYXJ0aXIgZG9zIGFsaW1lbnRvcyBxdWUgZWxlIGrDoSBhY2VpdGEgZSBmYXplciBwZXF1ZW5hcyBhZGFwdGHDp8O1ZXMsIHNlbSBwcmVzc8OjbywgY2hhbnRhZ2VtIG91IGJyaWdhcyDDoCBtZXNhLiIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjE2cHgiLCJmb250V2VpZ2h0IjoiNDAwIiwidGV4dENvbG9yIjoiIzRhNGE2YSIsInRleHRBbGlnbiI6ImxlZnQiLCJwYWRkaW5nIjoiMTJweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDEyMDI5NzhfM292OHUwOXpoIiwidHlwZSI6ImJ1dHRvbiIsImNvbnRlbnQiOiJRVUVSTyBDT01Fw4dBUiBQRUxPIFBSQVRPIFBPU1PDjVZFTCIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjIwcHgiLCJmb250V2VpZ2h0IjoiNjAwIiwidGV4dENvbG9yIjoiI2ZmZmZmZiIsImJhY2tncm91bmRDb2xvciI6IiMwNTc1MWYiLCJ0ZXh0QWxpZ24iOiJjZW50ZXIiLCJwYWRkaW5nIjoiMTJweCAyNHB4IiwiYm9yZGVyUmFkaXVzIjoiOHB4IiwiYW5pbWF0aW9uIjoibm9uZSJ9fSx7ImlkIjoiZWxfMTc4NjkwMTgwNDExMl91MTVsN2N2cGMiLCJ0eXBlIjoidGV4dCIsImNvbnRlbnQiOiJEaWdpdGUgc2V1IHRleHRvIGFxdWkuIFZvY8OqIHBvZGUgZWRpdGFyIGVzdGUgY29udGXDumRvIG5vIHBhaW5lbCBkZSBwcm9wcmllZGFkZXMuIiwic3R5bGVzIjp7ImZvbnRTaXplIjoiMTZweCIsImZvbnRXZWlnaHQiOiI0MDAiLCJ0ZXh0Q29sb3IiOiIjNGE0YTZhIiwidGV4dEFsaWduIjoibGVmdCIsInBhZGRpbmciOiIxMnB4IiwiYW5pbWF0aW9uIjoibm9uZSJ9fV19LHsiaWQiOiJlbF8xNzg2OTAxMjM5MTkwX2FodGJ3cXJ3aiIsInR5cGUiOiJzZWN0aW9uIiwiY29udGVudCI6IiIsInN0eWxlcyI6eyJhbmltYXRpb24iOiJub25lIn0sInNlY3Rpb25EYXRhIjp7ImJhY2tncm91bmRDb2xvciI6IiNmOGY5ZmEiLCJwYWRkaW5nVG9wIjoiMjRweCIsInBhZGRpbmdCb3R0b20iOiIyNHB4IiwicGFkZGluZ0xlZnQiOiIxNnB4IiwicGFkZGluZ1JpZ2h0IjoiMTZweCJ9LCJjaGlsZHJlbiI6W3siaWQiOiJlbF8xNzg2OTAxMjQzNzY5X3J0MHM1cmtjZyIsInR5cGUiOiJ0ZXh0IiwiY29udGVudCI6IlNlIHZvY8OqIHByZXBhcmEgdW1hIHJlZmVpw6fDo28gY29tIGNhcmluaG8sIGNvbG9jYSBvIHByYXRvIG5hIG1lc2EgZSBqw6EgZXNwZXJhIG91dmly4oCmIiwic3R5bGVzIjp7ImZvbnRTaXplIjoiMTZweCIsImZvbnRXZWlnaHQiOiI0MDAiLCJ0ZXh0Q29sb3IiOiIjNGE0YTZhIiwidGV4dEFsaWduIjoibGVmdCIsInBhZGRpbmciOiIxMnB4IiwiYW5pbWF0aW9uIjoibm9uZSJ9fSx7ImlkIjoiZWxfMTc4NjkwMTI2NTI2OF9zZzc0N2FzMXAiLCJ0eXBlIjoiYnVsbGV0LWxpc3QiLCJjb250ZW50IjoiIiwic3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6InRyYW5zcGFyZW50IiwidGV4dENvbG9yIjoiIzFhMWEyZSIsInBhZGRpbmciOiIxNnB4IiwiYW5pbWF0aW9uIjoibm9uZSJ9LCJidWxsZXRMaXN0RGF0YSI6eyJpdGVtcyI6WyLigJxFdSBuw6NvIHF1ZXJvLlwiIiwiXCJUZW0gY29pc2EgYcOtLlwiIiwiXCJFdSBzw7MgcXVlcm8gbWFjYXJyw6NvLlwiIl0sImljb25UeXBlIjoiY2hlY2siLCJpY29uQ29sb3IiOiIjMjJjNTVlIn19LHsiaWQiOiJlbF8xNzg2OTAxMzEzODEzX3Fwbmh5dzBiNSIsInR5cGUiOiJ0ZXh0IiwiY29udGVudCI6IuKApnZvY8OqIHNhYmUgY29tbyBhIHNlbGV0aXZpZGFkZSBhbGltZW50YXIgcG9kZSB0cmFuc2Zvcm1hciB1bSBtb21lbnRvIHNpbXBsZXMgZW0gdW1hIGZvbnRlIGRpw6FyaWEgZGUgcHJlb2N1cGHDp8Ojby4iLCJzdHlsZXMiOnsiZm9udFNpemUiOiIxNnB4IiwiZm9udFdlaWdodCI6IjQwMCIsInRleHRDb2xvciI6IiM0YTRhNmEiLCJ0ZXh0QWxpZ24iOiJsZWZ0IiwicGFkZGluZyI6IjFweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDEzMjMwMzBfZ29yM3o5b284IiwidHlwZSI6InRleHQiLCJjb250ZW50IjoiVm9jw6ogdGVudGEgdmFyaWFyIG8gY2FyZMOhcGlvLiBQZXNxdWlzYSByZWNlaXRhcy4gRXNjb25kZSBpbmdyZWRpZW50ZXMuIEluc2lzdGUgcGFyYSBwcm92YXIg4oCcc8OzIG1haXMgdW1hIGNvbGhlcuKAnS4iLCJzdHlsZXMiOnsiZm9udFNpemUiOiIxNnB4IiwiZm9udFdlaWdodCI6IjQwMCIsInRleHRDb2xvciI6IiM0YTRhNmEiLCJ0ZXh0QWxpZ24iOiJsZWZ0IiwicGFkZGluZyI6IjFweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDEzMzg0NjNfYmUzaGF4cmdrIiwidHlwZSI6InRleHQiLCJjb250ZW50IjoiTWFzLCBtdWl0YXMgdmV6ZXMsIHF1YW50byBtYWlzIHZvY8OqIHRlbnRhIG11ZGFyIHR1ZG8sIG1haW9yIHBhcmVjZSBzZXIgYSByZXNpc3TDqm5jaWEgZGEgY3JpYW7Dp2EuIiwic3R5bGVzIjp7ImZvbnRTaXplIjoiMTZweCIsImZvbnRXZWlnaHQiOiI0MDAiLCJ0ZXh0Q29sb3IiOiIjNGE0YTZhIiwidGV4dEFsaWduIjoibGVmdCIsInBhZGRpbmciOiIxcHgiLCJhbmltYXRpb24iOiJub25lIn19LHsiaWQiOiJlbF8xNzg2OTAxMzUyOTU4X3p0cDc4MHI2NiIsInR5cGUiOiJ0ZXh0IiwiY29udGVudCI6IkUgaXNzbyBuw6NvIHNpZ25pZmljYSBxdWUgdm9jw6ogZXN0ZWphIGZhbGhhbmRvLiBUYWx2ZXogbyBwcm9ibGVtYSBzZWphIGFwZW5hcyBvIHBvbnRvIGRlIHBhcnRpZGEuIiwic3R5bGVzIjp7ImZvbnRTaXplIjoiMTZweCIsImZvbnRXZWlnaHQiOiI0MDAiLCJ0ZXh0Q29sb3IiOiIjNGE0YTZhIiwidGV4dEFsaWduIjoibGVmdCIsInBhZGRpbmciOiIxcHgiLCJhbmltYXRpb24iOiJub25lIn19XX0seyJpZCI6ImVsXzE3ODY5MDEzNjA1MzNfZWdqYW01Ym9tIiwidHlwZSI6InNlY3Rpb24iLCJjb250ZW50IjoiIiwic3R5bGVzIjp7ImFuaW1hdGlvbiI6Im5vbmUifSwic2VjdGlvbkRhdGEiOnsiYmFja2dyb3VuZENvbG9yIjoiIzA1NzUxZiIsInBhZGRpbmdUb3AiOiIyNHB4IiwicGFkZGluZ0JvdHRvbSI6IjI0cHgiLCJwYWRkaW5nTGVmdCI6IjE2cHgiLCJwYWRkaW5nUmlnaHQiOiIxNnB4In0sImNoaWxkcmVuIjpbeyJpZCI6ImVsXzE3ODY5MDEzNzMxNTBfang2OG13c2Q5IiwidHlwZSI6ImhlYWRpbmciLCJjb250ZW50IjoiRW0gdmV6IGRlIGNvbWXDp2FyIHBlbG8gcHJhdG8gaWRlYWwsIGNvbWVjZSBwZWxvIHByYXRvIHBvc3PDrXZlbC4iLCJzdHlsZXMiOnsiZm9udFNpemUiOiIyNHB4IiwiZm9udFdlaWdodCI6IjcwMCIsInRleHRDb2xvciI6IiNmZmZmZmYiLCJ0ZXh0QWxpZ24iOiJjZW50ZXIiLCJwYWRkaW5nIjoiMTZweCIsImFuaW1hdGlvbiI6Im5vbmUifX1dfSx7ImlkIjoiZWxfMTc4NjkwMTM5NzMzMF9pMzFkeTRqYTUiLCJ0eXBlIjoic2VjdGlvbiIsImNvbnRlbnQiOiIiLCJzdHlsZXMiOnsiYW5pbWF0aW9uIjoibm9uZSJ9LCJzZWN0aW9uRGF0YSI6eyJiYWNrZ3JvdW5kQ29sb3IiOiIjZjFlN2Q3IiwicGFkZGluZ1RvcCI6IjI0cHgiLCJwYWRkaW5nQm90dG9tIjoiMjRweCIsInBhZGRpbmdMZWZ0IjoiMTZweCIsInBhZGRpbmdSaWdodCI6IjE2cHgifSwiY2hpbGRyZW4iOlt7ImlkIjoiZWxfMTc4NjkwMTQxNTA5NF9jMDk5eTkxNDUiLCJ0eXBlIjoidGV4dCIsImNvbnRlbnQiOiJBIGNyaWFuw6dhIHNlbGV0aXZhIGdlcmFsbWVudGUgbsOjbyByZWplaXRhIHVtIGFsaW1lbnRvIGFwZW5hcyBwZWxvIHNhYm9yLiBFbGEgcG9kZSBlc3RhciByZWFnaW5kbyDDoCB0ZXh0dXJhLCDDoCB0ZW1wZXJhdHVyYSwgw6AgY29yLCBhbyBmb3JtYXRvLCBhbyBjaGVpcm8gb3UgYXTDqSDDoCBtYW5laXJhIGNvbW8gb3MgYWxpbWVudG9zIGFwYXJlY2VtIG5vIHByYXRvLiIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjE2cHgiLCJmb250V2VpZ2h0IjoiNDAwIiwidGV4dENvbG9yIjoiIzA1NzUxZiIsInRleHRBbGlnbiI6ImxlZnQiLCJwYWRkaW5nIjoiMTJweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDE0MjIxMzNfZmVuaHgwcTc3IiwidHlwZSI6InRleHQiLCJjb250ZW50IjoiUG9yIGlzc28sIHRyb2NhciB0b2RhIGEgcmVmZWnDp8OjbyBkZSB1bWEgdmV6IHBvZGUgcGFyZWNlciB1bWEgbXVkYW7Dp2EgZW5vcm1lIHBhcmEgZWxhLiBPIGNhbWluaG8gcG9kZSBzZXIgbXVpdG8gbWFpcyBzaW1wbGVzOiIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjE2cHgiLCJmb250V2VpZ2h0IjoiNzAwIiwidGV4dENvbG9yIjoiIzA1NzUxZiIsInRleHRBbGlnbiI6ImxlZnQiLCJwYWRkaW5nIjoiMTJweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDE2OTI4NzBfaXg5cWM2cWIwIiwidHlwZSI6ImNhcmQiLCJjb250ZW50IjoiMDEgT2JzZXJ2YXJ8TWFwZWFyIG8gcXVlIGEgY3JpYW7Dp2EgasOhIGFjZWl0YSBzZW0ganVsZ2FtZW50b3MuIiwic3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6IiNmZmZmZmYiLCJ0ZXh0Q29sb3IiOiIjMWExYTJlIiwicGFkZGluZyI6IjI0cHgiLCJib3JkZXJSYWRpdXMiOiIxMnB4IiwiYm9yZGVyQ29sb3IiOiIjZTVlN2ViIiwiYm9yZGVyV2lkdGgiOiIxcHgiLCJhbmltYXRpb24iOiJub25lIn19LHsiaWQiOiJlbF8xNzg2OTAxNzEwNzk3X2F0dGt2OXZoeiIsInR5cGUiOiJjYXJkIiwiY29udGVudCI6IjAyIEVudGVuZGVyfENvbXByZWVuZGVyIG8gcXVlIHRvcm5hIGFxdWVsZSBhbGltZW50byBzZWd1cm8gZSBmYW1pbGlhciBwYXJhIGVsYS4iLCJzdHlsZXMiOnsiYmFja2dyb3VuZENvbG9yIjoiI2ZmZmZmZiIsInRleHRDb2xvciI6IiMxYTFhMmUiLCJwYWRkaW5nIjoiMjRweCIsImJvcmRlclJhZGl1cyI6IjEycHgiLCJib3JkZXJDb2xvciI6IiNlNWU3ZWIiLCJib3JkZXJXaWR0aCI6IjFweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDE3MjM3NTZfYjA5c2U5MGUwIiwidHlwZSI6ImNhcmQiLCJjb250ZW50IjoiMDMgRmF6ZXJ8UmVhbGl6YXIgYSBtZW5vciBtdWRhbsOnYSBwb3Nzw612ZWwgbmEgYXByZXNlbnRhw6fDo28gb3Ugbm8gcHJlcGFyby4iLCJzdHlsZXMiOnsiYmFja2dyb3VuZENvbG9yIjoiI2ZmZmZmZiIsInRleHRDb2xvciI6IiMxYTFhMmUiLCJwYWRkaW5nIjoiMjRweCIsImJvcmRlclJhZGl1cyI6IjEycHgiLCJib3JkZXJDb2xvciI6IiNlNWU3ZWIiLCJib3JkZXJXaWR0aCI6IjFweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDE3MzI4MDBfcWYyZHh6eTUxIiwidHlwZSI6ImNhcmQiLCJjb250ZW50IjoiMDQgUmVwZXRpcnxHYXJhbnRpciBlc3NhIGFwcm94aW1hw6fDo28gY29uc3RhbnRlLCBzZW1wcmUgc2VtIHByZXNzaW9uYXIuIiwic3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6IiNmZmZmZmYiLCJ0ZXh0Q29sb3IiOiIjMWExYTJlIiwicGFkZGluZyI6IjI0cHgiLCJib3JkZXJSYWRpdXMiOiIxMnB4IiwiYm9yZGVyQ29sb3IiOiIjZTVlN2ViIiwiYm9yZGVyV2lkdGgiOiIxcHgiLCJhbmltYXRpb24iOiJub25lIn19LHsiaWQiOiJlbF8xNzg2OTAxNzQ4MDA0XzZ1ejUzYmh5MiIsInR5cGUiOiJjYXJkIiwiY29udGVudCI6IjA1IEF2YW7Dp2FyfEV2b2x1aXIgZ3JhZHVhbG1lbnRlLCByZXNwZWl0YW5kbyByaWdvcm9zYW1lbnRlIG8gcml0bW8gZGEgY3JpYW7Dp2EuIiwic3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6IiNmZmZmZmYiLCJ0ZXh0Q29sb3IiOiIjMWExYTJlIiwicGFkZGluZyI6IjI0cHgiLCJib3JkZXJSYWRpdXMiOiIxMnB4IiwiYm9yZGVyQ29sb3IiOiIjZTVlN2ViIiwiYm9yZGVyV2lkdGgiOiIxcHgiLCJhbmltYXRpb24iOiJub25lIn19LHsiaWQiOiJlbF8xNzg2OTAxNzYxMTQzX3Fqd245dzRyYiIsInR5cGUiOiJoZWFkaW5nIiwiY29udGVudCI6IkVzc2Egw6kgYSBwcm9wb3N0YSBkbyBQcmF0byBQb3Nzw612ZWwuIiwic3R5bGVzIjp7ImZvbnRTaXplIjoiMjRweCIsImZvbnRXZWlnaHQiOiI3MDAiLCJ0ZXh0Q29sb3IiOiIjMDU3NTFmIiwidGV4dEFsaWduIjoiY2VudGVyIiwicGFkZGluZyI6IjE2cHgiLCJhbmltYXRpb24iOiJub25lIn19XX0seyJpZCI6ImVsXzE3ODY5MDE3ODc1NDVfZ25sbjUwazJjIiwidHlwZSI6InNlY3Rpb24iLCJjb250ZW50IjoiIiwic3R5bGVzIjp7ImFuaW1hdGlvbiI6Im5vbmUifSwic2VjdGlvbkRhdGEiOnsiYmFja2dyb3VuZENvbG9yIjoiI2Y4ZjlmYSIsInBhZGRpbmdUb3AiOiIyNHB4IiwicGFkZGluZ0JvdHRvbSI6IjI0cHgiLCJwYWRkaW5nTGVmdCI6IjE2cHgiLCJwYWRkaW5nUmlnaHQiOiIxNnB4In0sImNoaWxkcmVuIjpbeyJpZCI6ImVsXzE3ODY5MDE3OTc0MTVfcHhpNjlkaGljIiwidHlwZSI6ImhlYWRpbmciLCJjb250ZW50IjoiQ29uaGXDp2EgbyBQcmF0byBQb3Nzw612ZWwiLCJzdHlsZXMiOnsiZm9udFNpemUiOiIzMnB4IiwiZm9udFdlaWdodCI6IjcwMCIsInRleHRDb2xvciI6IiMxYTFhMmUiLCJ0ZXh0QWxpZ24iOiJjZW50ZXIiLCJwYWRkaW5nIjoiMTZweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDE4NTgwMzVfdDhxM3hoN2oyIiwidHlwZSI6ImltYWdlIiwiY29udGVudCI6IiIsInN0eWxlcyI6eyJ3aWR0aCI6IjcwJSIsImhlaWdodCI6ImF1dG8iLCJib3JkZXJSYWRpdXMiOiI4cHgiLCJhbmltYXRpb24iOiJub25lIn0sInNyYyI6Imh0dHBzOi8vcHViLWUxZjVmZGM0NWI2NzQyNjFiMmNjZGE3YjI4NGFmYmI5LnIyLmRldi9pbWFnZXMvYmU1ZDdiOTktNGUyMy00MDdjLWE0NWUtN2FjNWQ3MThmNmI1LzE3ODY5MDE5MjFfYzVmZWU1YzUxODFjLndlYnAifSx7ImlkIjoiZWxfMTc4NjkwMTgxNTUwMF9iZW5nbjh5OHQiLCJ0eXBlIjoidGV4dCIsImNvbnRlbnQiOiJPIFByYXRvIFBvc3PDrXZlbCDDqSB1bSBndWlhIHZpc3VhbCBlIGRpcmV0byBhbyBwb250byBwYXJhIGFqdWRhciB2b2PDqiBhIGFtcGxpYXIgZ3JhZHVhbG1lbnRlIGFzIHBvc3NpYmlsaWRhZGVzIGFsaW1lbnRhcmVzIGRvIHNldSBmaWxobyBhIHBhcnRpciBkYXF1aWxvIHF1ZSBlbGUgasOhIGNvbnNlZ3VlIGNvbWVyLiIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjE2cHgiLCJmb250V2VpZ2h0IjoiNDAwIiwidGV4dENvbG9yIjoiIzRhNGE2YSIsInRleHRBbGlnbiI6ImxlZnQiLCJwYWRkaW5nIjoiMTJweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDE4MzY2MjNfN2Y3M3V0aWp5IiwidHlwZSI6InRleHQiLCJjb250ZW50IjoiVHVkbyBleHBsaWNhZG8gY29tIG1hcGFzLCBleGVtcGxvcywgY2hlY2tsaXN0cyBlIG9yaWVudGHDp8O1ZXMgcXVlIHZvY8OqIHBvZGUgY29uc3VsdGFyIHBlbG8gY2VsdWxhciBubyBkaWEgYSBkaWEuIiwic3R5bGVzIjp7ImZvbnRTaXplIjoiMTZweCIsImZvbnRXZWlnaHQiOiI0MDAiLCJ0ZXh0Q29sb3IiOiIjNGE0YTZhIiwidGV4dEFsaWduIjoibGVmdCIsInBhZGRpbmciOiIxMnB4IiwiYW5pbWF0aW9uIjoibm9uZSJ9fV19LHsiaWQiOiJlbF8xNzg2OTAxODEyMDM5X2VqaHN2aGQzbSIsInR5cGUiOiJzZWN0aW9uIiwiY29udGVudCI6IiIsInN0eWxlcyI6eyJhbmltYXRpb24iOiJub25lIn0sInNlY3Rpb25EYXRhIjp7ImJhY2tncm91bmRDb2xvciI6IiMwNTc1MWYiLCJwYWRkaW5nVG9wIjoiMjRweCIsInBhZGRpbmdCb3R0b20iOiIyNHB4IiwicGFkZGluZ0xlZnQiOiIxNnB4IiwicGFkZGluZ1JpZ2h0IjoiMTZweCJ9LCJjaGlsZHJlbiI6W3siaWQiOiJlbF8xNzg2OTAxOTY5NDgwX2F1Z2twcTgyaSIsInR5cGUiOiJoZWFkaW5nIiwiY29udGVudCI6Ik8gTcOpdG9kbyBBQ0VJVEEiLCJzdHlsZXMiOnsiZm9udFNpemUiOiIzMnB4IiwiZm9udFdlaWdodCI6IjcwMCIsInRleHRDb2xvciI6IiNmZmZmZmYiLCJ0ZXh0QWxpZ24iOiJjZW50ZXIiLCJwYWRkaW5nIjoiMTZweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDIwNTkxODFfYncxcDlyNWNzIiwidHlwZSI6InRleHQiLCJjb250ZW50IjoiRGVudHJvIGRvIGd1aWEsIHZvY8OqIGNvbmhlY2Vyw6EgdW0gY2FtaW5obyBzaW1wbGVzIHBhcmEgbsOjbyBwcmVjaXNhciBpbXByb3Zpc2FyIGVtIHRvZGFzIGFzIHJlZmVpw6fDtWVzOiIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjE2cHgiLCJmb250V2VpZ2h0IjoiNDAwIiwidGV4dENvbG9yIjoiI2ZmZmZmZiIsInRleHRBbGlnbiI6ImxlZnQiLCJwYWRkaW5nIjoiMTJweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDM5MzI1MzRfOWc1N2JoazduIiwidHlwZSI6ImNhcmQiLCJjb250ZW50IjoiVMOtdHVsbyBkbyBDYXJkfERlc2NyacOnw6NvIGRvIGNhcmQgY29tIG1haXMgZGV0YWxoZXMgc29icmUgbyBjb250ZcO6ZG8uIiwic3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6IiNmZmZmZmYiLCJ0ZXh0Q29sb3IiOiIjMWExYTJlIiwicGFkZGluZyI6IjI0cHgiLCJib3JkZXJSYWRpdXMiOiIxMnB4IiwiYm9yZGVyQ29sb3IiOiIjZTVlN2ViIiwiYm9yZGVyV2lkdGgiOiIxcHgiLCJhbmltYXRpb24iOiJub25lIn19XX0seyJpZCI6ImVsXzE3ODY5MDIwOTA0MDBfenBnOHI0YmI0IiwidHlwZSI6InNlY3Rpb24iLCJjb250ZW50IjoiIiwic3R5bGVzIjp7ImFuaW1hdGlvbiI6Im5vbmUifSwic2VjdGlvbkRhdGEiOnsiYmFja2dyb3VuZENvbG9yIjoiI2ZmZmZmZiIsInBhZGRpbmdUb3AiOiIyNHB4IiwicGFkZGluZ0JvdHRvbSI6IjI0cHgiLCJwYWRkaW5nTGVmdCI6IjE2cHgiLCJwYWRkaW5nUmlnaHQiOiIxNnB4In0sImNoaWxkcmVuIjpbeyJpZCI6ImVsXzE3ODY5MDIxMDA5NDBfcjJrbHN0enV6IiwidHlwZSI6ImhlYWRpbmciLCJjb250ZW50IjoiUGFyYSBxdWVtIMOpIG8gUHJhdG8gUG9zc8OtdmVsPyIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjI0cHgiLCJmb250V2VpZ2h0IjoiNzAwIiwidGV4dENvbG9yIjoiIzFhMWEyZSIsInRleHRBbGlnbiI6ImNlbnRlciIsInBhZGRpbmciOiIxNnB4IiwiYW5pbWF0aW9uIjoibm9uZSJ9fSx7ImlkIjoiZWxfMTc4NjkwMjE3NzA0Ml9lOHR4eHpsMnIiLCJ0eXBlIjoiYnVsbGV0LWxpc3QiLCJjb250ZW50IjoiIiwic3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6InRyYW5zcGFyZW50IiwidGV4dENvbG9yIjoiIzFhMWEyZSIsInBhZGRpbmciOiIxNnB4IiwiYW5pbWF0aW9uIjoibm9uZSJ9LCJidWxsZXRMaXN0RGF0YSI6eyJpdGVtcyI6WyJDb252aXZlbSBjb20gcmVjdXNhcyBmcmVxdWVudGVzIG5hcyByZWZlacOnw7VlcyBjb3RpZGlhbmFzLiIsIlNlbnRlbSBxdWUgYSBjcmlhbsOnYSBjb21lIHNlbXByZSBhcyBtZXNtYXMgY29pc2FzLiIsIk7Do28gc2FiZW0gY29tbyBhcHJlc2VudGFyIHZhcmlhw6fDtWVzIGRlIHByZXBhcm8gc2VtIGF1bWVudGFyIGEgcmVzaXN0w6puY2lhLiIsIkJ1c2NhbSBvcmllbnRhw6fDtWVzIHByw6F0aWNhcyBkaXJldG8gYW8gcG9udG8sIHNlbSB0ZXh0b3MgZXhjZXNzaXZhbWVudGUgdMOpY25pY29zLiIsIlByZWNpc2FtIGRlIHVtIGNhbWluaG8gY2xhcm8sIHNpbXBsZXMgZSBhbWlnw6F2ZWwgcGFyYSBjb21lw6dhci4iXSwiaWNvblR5cGUiOiJjaGVjayIsImljb25Db2xvciI6IiMyMmM1NWUifX1dfSx7ImlkIjoiZWxfMTc4NjkwMjQ0MTkxNF9pMDFpeTM5Mm0iLCJ0eXBlIjoic2VjdGlvbiIsImNvbnRlbnQiOiIiLCJzdHlsZXMiOnsiYW5pbWF0aW9uIjoibm9uZSJ9LCJzZWN0aW9uRGF0YSI6eyJiYWNrZ3JvdW5kQ29sb3IiOiIjZmZmZmZmIiwicGFkZGluZ1RvcCI6IjI0cHgiLCJwYWRkaW5nQm90dG9tIjoiMjRweCIsInBhZGRpbmdMZWZ0IjoiMTZweCIsInBhZGRpbmdSaWdodCI6IjE2cHgifSwiY2hpbGRyZW4iOlt7ImlkIjoiZWxfMTc4NjkwMjQ0OTU0OV9seHpvMnF5bW0iLCJ0eXBlIjoiaGVhZGluZyIsImNvbnRlbnQiOiJWZWphIG8gcXVlIHF1ZW0gasOhIGNvbXByb3UgZXN0w6EgZmFsYW5kbzoiLCJzdHlsZXMiOnsiZm9udFNpemUiOiIyNHB4IiwiZm9udFdlaWdodCI6IjcwMCIsInRleHRDb2xvciI6IiMxYTFhMmUiLCJ0ZXh0QWxpZ24iOiJjZW50ZXIiLCJwYWRkaW5nIjoiMTZweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDI1MTIxNjdfb216MmM3MjMxIiwidHlwZSI6ImNhcm91c2VsIiwiY29udGVudCI6IiIsInN0eWxlcyI6eyJ3aWR0aCI6IjgwJSIsImhlaWdodCI6ImF1dG8iLCJib3JkZXJSYWRpdXMiOiI4cHgiLCJhbmltYXRpb24iOiJub25lIn0sImNhcm91c2VsRGF0YSI6eyJpbWFnZXMiOlsiaHR0cHM6Ly9wdWItZTFmNWZkYzQ1YjY3NDI2MWIyY2NkYTdiMjg0YWZiYjkucjIuZGV2L2ltYWdlcy9iZTVkN2I5OS00ZTIzLTQwN2MtYTQ1ZS03YWM1ZDcxOGY2YjUvMTc4NjkwMzI4OF9mNTE1NzIzYTJlZjAud2VicCIsImh0dHBzOi8vcHViLWUxZjVmZGM0NWI2NzQyNjFiMmNjZGE3YjI4NGFmYmI5LnIyLmRldi9pbWFnZXMvYmU1ZDdiOTktNGUyMy00MDdjLWE0NWUtN2FjNWQ3MThmNmI1LzE3ODY5MDMyOTlfZWJhMThjOWVlYWM0LndlYnAiLCJodHRwczovL3B1Yi1lMWY1ZmRjNDViNjc0MjYxYjJjY2RhN2IyODRhZmJiOS5yMi5kZXYvaW1hZ2VzL2JlNWQ3Yjk5LTRlMjMtNDA3Yy1hNDVlLTdhYzVkNzE4ZjZiNS8xNzg2OTAzMzA5XzZjMmYxZmM5MjJjZC53ZWJwIl0sImF1dG9QbGF5Ijp0cnVlLCJpbnRlcnZhbCI6MzAwMH19XX0seyJpZCI6ImVsXzE3ODY5MDIyMTU4OTdfbGlvcnM5bnM4IiwidHlwZSI6InNlY3Rpb24iLCJjb250ZW50IjoiIiwic3R5bGVzIjp7ImFuaW1hdGlvbiI6Im5vbmUifSwic2VjdGlvbkRhdGEiOnsiYmFja2dyb3VuZENvbG9yIjoiIzA1NzUxZiIsInBhZGRpbmdUb3AiOiIyNHB4IiwicGFkZGluZ0JvdHRvbSI6IjI0cHgiLCJwYWRkaW5nTGVmdCI6IjE2cHgiLCJwYWRkaW5nUmlnaHQiOiIxNnB4In0sImNoaWxkcmVuIjpbeyJpZCI6ImVsXzE3ODY5MDIyMjUyNzZfc2QwanJ6dXdxIiwidHlwZSI6ImhlYWRpbmciLCJjb250ZW50IjoiQ29tZWNlIGNvbSBvIGFsaW1lbnRvIHF1ZSBzZXUgZmlsaG8gasOhIGFjZWl0YSIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjMycHgiLCJmb250V2VpZ2h0IjoiNzAwIiwidGV4dENvbG9yIjoiI2ZmZmZmZiIsInRleHRBbGlnbiI6ImNlbnRlciIsInBhZGRpbmciOiIxNnB4IiwiYW5pbWF0aW9uIjoibm9uZSJ9fSx7ImlkIjoiZWxfMTc4NjkwMjIzOTc0NV83NXVibXRiYzMiLCJ0eXBlIjoib2ZmZXIiLCJjb250ZW50IjoiIiwic3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6IiNmZmZmZmYiLCJ0ZXh0Q29sb3IiOiIjMWExYTJlIiwicGFkZGluZyI6IjMycHgiLCJib3JkZXJSYWRpdXMiOiIxNnB4IiwiYm9yZGVyQ29sb3IiOiIjZTVlN2ViIiwiYm9yZGVyV2lkdGgiOiIxcHgiLCJ0ZXh0QWxpZ24iOiJjZW50ZXIiLCJhbmltYXRpb24iOiJub25lIn0sIm9mZmVyRGF0YSI6eyJ0aXRsZSI6IlBsYW5vIELDoXNpY28iLCJwcmljZSI6IlIkIDEwLDAwIiwicGF5bWVudFR5cGUiOiJQYWdhbWVudG8gw7puaWNvIiwiYmVuZWZpdHMiOlsiR3VpYSBQcmF0byBQb3Nzw612ZWwiLCJBY2Vzc28gSW1lZGlhdG8iLCJHYXJhbnRpYSBkZSA3IGRpYXMiXSwiYnV0dG9uVGV4dCI6IlFVRVJPIEFDRVNTQVIgTyBNQVRFUklBTCIsImJ1dHRvblVybCI6Imh0dHBzOi8vcGF5Lmxvd2lmeS5jb20uYnIvY2hlY2tvdXQ/cHJvZHVjdF9pZD1aTEVUVzciLCJidXR0b25Db2xvciI6IiMwNTc1MWYiLCJhY2NlbnRDb2xvciI6IiMyMmM1NWUiLCJwcmljZUNvbG9yIjoiIzA1NzUxZiJ9fV19LHsiaWQiOiJlbF8xNzg2OTAzNjM5Nzk0X3I1Mjl6d2x3ZyIsInR5cGUiOiJzZWN0aW9uIiwiY29udGVudCI6IiIsInN0eWxlcyI6eyJhbmltYXRpb24iOiJub25lIn0sInNlY3Rpb25EYXRhIjp7ImJhY2tncm91bmRDb2xvciI6IiNmOGY5ZmEiLCJwYWRkaW5nVG9wIjoiMjRweCIsInBhZGRpbmdCb3R0b20iOiIyNHB4IiwicGFkZGluZ0xlZnQiOiIxNnB4IiwicGFkZGluZ1JpZ2h0IjoiMTZweCJ9LCJjaGlsZHJlbiI6W3siaWQiOiJlbF8xNzg2OTAzNjIyNDg1X3VvdGM0b2hpeiIsInR5cGUiOiJndWFyYW50ZWUiLCJjb250ZW50IjoiIiwic3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6IiNmZmZmZmYiLCJ0ZXh0Q29sb3IiOiIjMWExYTJlIiwicGFkZGluZyI6IjMycHgiLCJib3JkZXJSYWRpdXMiOiIxNnB4IiwiYW5pbWF0aW9uIjoibm9uZSJ9LCJndWFyYW50ZWVEYXRhIjp7InRpdGxlIjoiR2FyYW50aWEgZGUgU2F0aXNmYcOnw6NvIiwiZGVzY3JpcHRpb24iOiJTZSB2b2PDqiBuw6NvIGZpY2FyIHNhdGlzZmVpdG8sIGRldm9sdmVtb3Mgc2V1IGRpbmhlaXJvLiIsImRheXMiOjcsImZlYXR1cmVzIjpbIlNlbSBidXJvY3JhY2lhIiwiUmVlbWJvbHNvIHRvdGFsIl0sImFjY2VudENvbG9yIjoiIzIyYzU1ZSJ9fSx7ImlkIjoiZWxfMTc4NjkwMzYzMzg3OV9mbXQ1MzNpMDYiLCJ0eXBlIjoiZmFxIiwiY29udGVudCI6IiIsInN0eWxlcyI6eyJiYWNrZ3JvdW5kQ29sb3IiOiIjZmZmZmZmIiwidGV4dENvbG9yIjoiIzFhMWEyZSIsInBhZGRpbmciOiIyNHB4IiwiYm9yZGVyUmFkaXVzIjoiMTJweCIsImFuaW1hdGlvbiI6Im5vbmUifSwiZmFxRGF0YSI6eyJpdGVtcyI6W3sicXVlc3Rpb24iOiJDb21vIGZ1bmNpb25hIG8gYWNlc3NvIGFvIGNvbnRlw7pkbyBhcMOzcyBhIGNvbXByYT8iLCJhbnN3ZXIiOiJWb2PDqiByZWNlYmUgbyBhY2Vzc28gaW1lZGlhdGFtZW50ZSBubyBlLW1haWwsIGNvbSB0b2RvcyBvcyBhcnF1aXZvcyBlbSBQREYgcGFyYSBiYWl4YXIgZSB1c2FyIG5hIGhvcmEuIn0seyJxdWVzdGlvbiI6IlRlbmhvIGdhcmFudGlhIGNhc28gZXUgbsOjbyBnb3N0ZSBkbyBtYXRlcmlhbD8iLCJhbnN3ZXIiOiJTaW0uIFZvY8OqIHRlbSA3IGRpYXMgcGFyYSB0ZXN0YXIgdHVkbyBlIHBlZGlyIHJlZW1ib2xzbyB0b3RhbCwgc2VtIGp1c3RpZmljYXIuIn0seyJxdWVzdGlvbiI6Ik8gY29udGXDumRvIGZ1bmNpb25hIHBhcmEgYmViw6pzLCBjcmlhbsOnYXMgcGVxdWVuYXMgZSBtYWlvcmVzPyIsImFuc3dlciI6IlNpbS4gQXMgb3JpZW50YcOnw7VlcyBwb2RlbSBzZXIgYWRhcHRhZGFzIHBhcmEgYmViw6pzLCBjcmlhbsOnYXMgcGVxdWVuYXMgZSBjcmlhbsOnYXMgbWFpb3Jlcywgc2VtcHJlIHJlc3BlaXRhbmRvIGEgZmFzZSBlIG8gcml0bW8gZGUgY2FkYSBjcmlhbsOnYS4ifSx7InF1ZXN0aW9uIjoiUG9zc28gY29tZcOnYXIgYSBhcGxpY2FyIG1lc21vIHNlIG1ldSBmaWxobyBlc3RpdmVyIGNvbWVuZG8gbXVpdG8gcG91Y28gYWdvcmE/IiwiYW5zd2VyIjoiU2ltLiBPIG1hdGVyaWFsIGZvaSBwZW5zYWRvIGV4YXRhbWVudGUgcGFyYSBjb21lw6dhciBkbyBwb250byBhdHVhbCwgdXNhbmRvIG9zIGFsaW1lbnRvcyBxdWUgYSBjcmlhbsOnYSBqw6EgYWNlaXRhIGNvbW8gYmFzZSBwYXJhIG1lbGhvcmFyIGEgYWxpbWVudGHDp8OjbyBkZSBmb3JtYSBncmFkdWFsIGUgc2VndXJhLiJ9XSwiYWNjZW50Q29sb3IiOiIjM2I4MmY2IiwiaXRlbUJhY2tncm91bmRDb2xvciI6IiNjY2NjY2MifX1dfSx7ImlkIjoiZWxfMTc4NjkwMTAwNTk1MV94Y2h6dTNoMGIiLCJ0eXBlIjoiaGVhZGluZyIsImNvbnRlbnQiOiJCZW0tdmluZG8gYW8gQ29uc3RydXRvciBkZSBQw6FnaW5hcyIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjQ4cHgiLCJmb250V2VpZ2h0IjoiNzAwIiwidGV4dENvbG9yIjoiIzFhMWEyZSIsInRleHRBbGlnbiI6ImNlbnRlciIsInBhZGRpbmciOiI0MHB4IDIwcHggMjBweCIsImFuaW1hdGlvbiI6ImZhZGUtaW4ifX0seyJpZCI6ImVsXzE3ODY5MDEwMDU5NTFfbmd6Znk2cnlxIiwidHlwZSI6InRleHQiLCJjb250ZW50IjoiQ3JpZSBww6FnaW5hcyBpbmNyw612ZWlzIGFycmFzdGFuZG8gZSBzb2x0YW5kbyBjb21wb25lbnRlcy4gUGVyc29uYWxpemUgY29yZXMsIGZvbnRlcywgYW5pbWHDp8O1ZXMgZSBtdWl0byBtYWlzISIsInN0eWxlcyI6eyJmb250U2l6ZSI6IjE4cHgiLCJmb250V2VpZ2h0IjoiNDAwIiwidGV4dENvbG9yIjoiIzZiNzI4MCIsInRleHRBbGlnbiI6ImNlbnRlciIsInBhZGRpbmciOiIwIDQwcHggMzBweCIsImFuaW1hdGlvbiI6ImZhZGUtaW4ifX0seyJpZCI6ImVsXzE3ODY5MDEwMDU5NTFfcjh5bmY5NzVsIiwidHlwZSI6ImJ1dHRvbiIsImNvbnRlbnQiOiJDb21lw6dhciBBZ29yYSIsImhyZWYiOiIjIiwic3R5bGVzIjp7ImZvbnRTaXplIjoiMThweCIsImZvbnRXZWlnaHQiOiI2MDAiLCJ0ZXh0Q29sb3IiOiIjZmZmZmZmIiwiYmFja2dyb3VuZENvbG9yIjoiIzNiODJmNiIsInRleHRBbGlnbiI6ImNlbnRlciIsInBhZGRpbmciOiIxNnB4IDMycHgiLCJib3JkZXJSYWRpdXMiOiIxMnB4IiwiYW5pbWF0aW9uIjoic2NhbGUifX0seyJpZCI6ImVsXzE3ODY5MDEwMDU5NTFfMWZ5b3UzYTA3IiwidHlwZSI6InNwYWNlciIsImNvbnRlbnQiOiIiLCJzdHlsZXMiOnsiaGVpZ2h0IjoiNjBweCIsImFuaW1hdGlvbiI6Im5vbmUifX0seyJpZCI6ImVsXzE3ODY5MDEwMDU5NTFfZWhyOWhmampjIiwidHlwZSI6ImNhcmQiLCJjb250ZW50IjoiQXJyYXN0ZSBlIFNvbHRlfFVzZSBvIHBhaW5lbCBlc3F1ZXJkbyBwYXJhIGFycmFzdGFyIGNvbXBvbmVudGVzIHBhcmEgc3VhIHDDoWdpbmEuIiwic3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6IiNmOGZhZmMiLCJ0ZXh0Q29sb3IiOiIjMWExYTJlIiwicGFkZGluZyI6IjI0cHgiLCJib3JkZXJSYWRpdXMiOiIxNnB4IiwiYm9yZGVyQ29sb3IiOiIjZTJlOGYwIiwiYm9yZGVyV2lkdGgiOiIxcHgiLCJhbmltYXRpb24iOiJzbGlkZS11cCJ9fSx7ImlkIjoiZWxfMTc4NjkwMTAwNTk1MV9zMXBkNDVqZDQiLCJ0eXBlIjoiY2FyZCIsImNvbnRlbnQiOiJQZXJzb25hbGl6ZXxDbGlxdWUgZW0gcXVhbHF1ZXIgZWxlbWVudG8gcGFyYSBlZGl0YXIgc3VhcyBwcm9wcmllZGFkZXMgbm8gcGFpbmVsIGRpcmVpdG8uIiwic3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6IiNmOGZhZmMiLCJ0ZXh0Q29sb3IiOiIjMWExYTJlIiwicGFkZGluZyI6IjI0cHgiLCJib3JkZXJSYWRpdXMiOiIxNnB4IiwiYm9yZGVyQ29sb3IiOiIjZTJlOGYwIiwiYm9yZGVyV2lkdGgiOiIxcHgiLCJhbmltYXRpb24iOiJzbGlkZS11cCJ9fSx7ImlkIjoiZWxfMTc4NjkwMTAwNTk1MV9oNzRqOXhwYXYiLCJ0eXBlIjoiY2FyZCIsImNvbnRlbnQiOiJFeHBvcnRlfFF1YW5kbyB0ZXJtaW5hciwgY2xpcXVlIGVtIFwiRXhwb3J0YXIgSFRNTFwiIHBhcmEgYmFpeGFyIHN1YSBww6FnaW5hLiIsInN0eWxlcyI6eyJiYWNrZ3JvdW5kQ29sb3IiOiIjZjhmYWZjIiwidGV4dENvbG9yIjoiIzFhMWEyZSIsInBhZGRpbmciOiIyNHB4IiwiYm9yZGVyUmFkaXVzIjoiMTZweCIsImJvcmRlckNvbG9yIjoiI2UyZThmMCIsImJvcmRlcldpZHRoIjoiMXB4IiwiYW5pbWF0aW9uIjoic2xpZGUtdXAifX1dLCJwYWdlU3R5bGVzIjp7ImJhY2tncm91bmRDb2xvciI6IiNmZmZmZmYiLCJtYXhXaWR0aCI6IjQ4MHB4IiwicGFkZGluZyI6IjIwcHgiLCJ1c2VHcmFkaWVudCI6ZmFsc2UsImdyYWRpZW50Q29sb3IxIjoiIzFhMWEyZSIsImdyYWRpZW50Q29sb3IyIjoiIzBmMGYxYSIsImdyYWRpZW50RGlyZWN0aW9uIjoidG8gYm90dG9tIiwiZm9udEZhbWlseSI6IkludGVyLCBzYW5zLXNlcmlmIn0sInNjcmlwdFNldHRpbmdzIjp7InV0bWlmeVNjcmlwdCI6ZmFsc2UsImZhY2Vib29rUGl4ZWwiOmZhbHNlLCJmYWNlYm9va1BpeGVsSWQiOiIiLCJ1dG1pZnlQaXhlbCI6ZmFsc2UsInV0bWlmeVBpeGVsSWQiOiIiLCJiYWNrUmVkaXJlY3QiOmZhbHNlLCJiYWNrUmVkaXJlY3RVcmwiOiIiLCJ1cmdlbmN5QmFyIjp0cnVlLCJ1cmdlbmN5QmFyU3R5bGUiOiJ0aW1lciIsInVyZ2VuY3lCYXJUZXh0IjoiT2ZlcnRhIGxpYmVyYWRhIHBvciB0ZW1wbyBsaW1pdGFkbyIsInVyZ2VuY3lCYXJNaW51dGVzIjo3LCJ1cmdlbmN5QmFyQmdDb2xvciI6IiMyNzY4MmIiLCJ1cmdlbmN5QmFyVGV4dENvbG9yIjoiI2ZmZmZmZiIsInVyZ2VuY3lCYXJIaWdobGlnaHRDb2xvciI6IiNmZmZmMDAiLCJmYWtlUHVyY2hhc2UiOmZhbHNlLCJmYWtlUHVyY2hhc2VHZW5kZXIiOiJib3RoIiwiZmFrZVB1cmNoYXNlSW50ZXJ2YWwiOjE1LCJmYWtlUHVyY2hhc2VCZ0NvbG9yIjoiIzIyYzU1ZSIsImZha2VQdXJjaGFzZVRleHRDb2xvciI6IiNmZmZmZmYiLCJmYWtlUHVyY2hhc2VQcm9kdWN0TmFtZSI6Im8gcHJvZHV0byIsImZpeGVkQnV0dG9uIjpmYWxzZSwiZml4ZWRCdXR0b25UZXh0IjoiQ09NUFJBUiBBR09SQSIsImZpeGVkQnV0dG9uVXJsIjoiIyIsImZpeGVkQnV0dG9uQmdDb2xvciI6IiNkYzI2MjYiLCJmaXhlZEJ1dHRvblRleHRDb2xvciI6IiNmZmZmZmYiLCJmaXhlZEJ1dHRvbkNvbnRhaW5lckJnQ29sb3IiOiJyZ2JhKDAsMCwwLDAuOCkiLCJleGl0UG9wdXAiOmZhbHNlLCJleGl0UG9wdXBUaXRsZSI6IkVzcGVyZSEiLCJleGl0UG9wdXBUZXh0IjoiVm9jw6ogZXN0w6EgcHJlc3RlcyBhIHBlcmRlciBlc3NhIG9wb3J0dW5pZGFkZSDDum5pY2EhIiwiZXhpdFBvcHVwQnV0dG9uVGV4dCI6IlFVRVJPIEFQUk9WRUlUQVIiLCJleGl0UG9wdXBCdXR0b25VcmwiOiIjIiwiZXhpdFBvcHVwQmdDb2xvciI6IiMxYTFhMmUiLCJleGl0UG9wdXBUZXh0Q29sb3IiOiIjZmZmZmZmIiwiZXhpdFBvcHVwQnV0dG9uQmdDb2xvciI6IiMyMmM1NWUiLCJleGl0UG9wdXBCdXR0b25UZXh0Q29sb3IiOiIjZmZmZmZmIiwiZXhpdFBvcHVwSW1hZ2UiOiIiLCJleGl0UG9wdXBDbG9zZUJnQ29sb3IiOiJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLCJleGl0UG9wdXBDbG9zZUljb25Db2xvciI6IiNmZmZmZmYiLCJleGl0UG9wdXBEZWNsaW5lVGV4dCI6Ik7Do28sIG9icmlnYWRvIiwiZXhpdFBvcHVwRGVjbGluZUJnQ29sb3IiOiJ0cmFuc3BhcmVudCIsImV4aXRQb3B1cERlY2xpbmVUZXh0Q29sb3IiOiIjOTk5OTk5IiwiY2xvYWtlckVuYWJsZWQiOmZhbHNlLCJjbG9ha2VyQmxvY2tEZXNrdG9wIjpmYWxzZSwiY2xvYWtlckJsb2NrRm9yZWlnbiI6ZmFsc2UsImNsb2FrZXJCbG9ja0JvdHMiOnRydWUsImNsb2FrZXJCbG9ja1JlZmVycmVycyI6ZmFsc2UsImNsb2FrZXJCbG9ja2VkUmVmZXJyZXJzIjoiIiwiY2xvYWtlclJlZGlyZWN0VXJsIjoiaHR0cHM6Ly9nb29nbGUuY29tIiwiY2xvYWtlclJlZGlyZWN0SW5GcmFtZSI6ZmFsc2UsImNsb2FrZXJBbnRpSW5zcGVjdCI6ZmFsc2UsImNsb2FrZXJBbnRpU2NyZWVuc2hvdCI6ZmFsc2UsImNsb2FrZXJTZWNyZXRUb2tlbiI6IiIsImNsb2FrZXJUb2tlbkJ5cGFzcyI6ZmFsc2UsImNsb2FrZXJSZXF1aXJlVXRtU291cmNlIjpmYWxzZSwiY2xvYWtlckFsbG93ZWRVdG1Tb3VyY2VzIjoiZmIsIGlnLCBpbnN0YWdyYW0sIGZhY2Vib29rIiwiZXhpdFBvcHVwRW5hYmxlZCI6ZmFsc2UsImZha2VOb3RpZmljYXRpb25zRW5hYmxlZCI6ZmFsc2V9fQ==:END_BUILD_EASY_DATA -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            overflow-x: hidden;
+            overflow-y: auto;
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #ffffff;
+            min-height: 100%;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            width: 100%;
+            max-width: 100vw;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 0px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+        }
+        
+        .content > :not(.section) {
+            margin-bottom: 16px;
+        }
+        
+        .content > :not(.section):last-child {
+            margin-bottom: 0;
+        }
+        
+        .content > .section {
+            margin-bottom: 0;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes pulseBtn {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            }
+        }
+        
+        @keyframes shakeBtn {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+            20%, 40%, 60%, 80% { transform: translateX(2px); }
+            95% { transform: translateX(0); }
+        }
+        
+        @keyframes glowBtn {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.2), 0 4px 14px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 30px currentColor, 0 4px 14px rgba(0, 0, 0, 0.2);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 0px;
+            }
+            
+            .container {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="margin: calc(-1 * 20px) calc(-1 * 20px) 0; width: calc(100% + 2 * 20px); background-color:#27682b;color:#ffffff;padding:10px 20px;text-align:center;font-weight:600;font-size:14px;display:flex;justify-content:center;align-items:center;gap:8px;font-family:Arial,sans-serif;">
+              <span>Oferta especial válida somente hoje:</span>
+              <span id="urgency-timer" style="background-color:rgba(0,0,0,0.2);padding:4px 12px;border-radius:4px;font-family:monospace;font-size:16px;">--/--/----</span>
+            </div>
+        <div class="content">
+        <div class="section" style="position: relative; background-color: #f1e7d7; padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px);"><div style="position: relative; z-index: 2;"><h2 style="color: #1a1a2e; font-size: 28px; font-weight: 700; text-align: center; padding: 1px;">Seu filho não precisa aceitar um prato completamente novo para começar a comer melhor</h2>
+<div style="display: flex; justify-content: center; margin-top: 0px; margin-bottom: 0px;"><img src="https://pub-e1f5fdc45b674261b2ccda7b284afbb9.r2.dev/images/be5d7b99-4e23-407c-a45e-7ac5d718f6b5/1786901146_802eeebc7370.webp" alt="Imagem" style="width: 80%; height: auto; border-radius: 8px; object-fit: cover;  " /></div>
+<p style="color: #4a4a6a; font-size: 16px; font-weight: 400; text-align: left; padding: 12px; line-height: 1.6;">Descubra como partir dos alimentos que ele já aceita e fazer pequenas adaptações, sem pressão, chantagem ou brigas à mesa.</p>
+<div style="text-align: center; margin-top: 16px; margin-bottom: 16px;">
+        <a href="#oferta" style="background-color: #05751f; color: #ffffff; font-size: 20px; font-weight: 600; text-align: center; padding: 14px 28px; border-radius: 12px; display: inline-block; text-decoration: none; transition: transform 0.2s; cursor: pointer; box-shadow: 0 4px 12px rgba(5, 117, 31, 0.25);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">QUERO COMEÇAR PELO PRATO POSSÍVEL</a>
+      </div></div></div>
+        <div class="section" style="position: relative; background-color: #f8f9fa; padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px);"><div style="position: relative; z-index: 2;"><p style="color: #4a4a6a; font-size: 16px; font-weight: 400; text-align: left; padding: 12px; line-height: 1.6; margin-bottom: 8px;">Sabe quando você prepara aquela refeição com todo carinho, coloca o prato na mesa e, antes mesmo de provar, já sabe o que vai ouvir?</p>
+<div style="padding: 8px 12px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+        <div style="background-color: #f1e7d7; border-left: 4px solid #05751f; padding: 12px 16px; border-radius: 4px 12px 12px 4px; max-width: 95%;">
+          <span style="font-size: 15px; font-style: italic; color: #1c4424; font-weight: 500; line-height: 1.5; display: block;">“Que negócio verde é esse?”</span>
+        </div>
+      
+        <div style="background-color: #f1e7d7; border-left: 4px solid #05751f; padding: 12px 16px; border-radius: 4px 12px 12px 4px; max-width: 95%;">
+          <span style="font-size: 15px; font-style: italic; color: #1c4424; font-weight: 500; line-height: 1.5; display: block;">“Tira os pedacinhos.”</span>
+        </div>
+      
+        <div style="background-color: #f1e7d7; border-left: 4px solid #05751f; padding: 12px 16px; border-radius: 4px 12px 12px 4px; max-width: 95%;">
+          <span style="font-size: 15px; font-style: italic; color: #1c4424; font-weight: 500; line-height: 1.5; display: block;">“Tá tudo misturado!”</span>
+        </div>
+      
+        <div style="background-color: #f1e7d7; border-left: 4px solid #05751f; padding: 12px 16px; border-radius: 4px 12px 12px 4px; max-width: 95%;">
+          <span style="font-size: 15px; font-style: italic; color: #1c4424; font-weight: 500; line-height: 1.5; display: block;">“Eu quero o macarrão sem nada.”</span>
+        </div>
+      </div>
+<p style="color: #4a4a6a; font-size: 16px; font-weight: 400; text-align: left; padding: 12px; line-height: 1.6; margin-bottom: 12px; margin-top: 12px;">…você sabe como a seletividade alimentar pode transformar um momento simples em uma fonte diária de preocupação.</p>
+<p style="color: #4a4a6a; font-size: 16px; font-weight: 400; text-align: left; padding: 12px; line-height: 1.6; margin-bottom: 12px;">Você tenta variar o cardápio. Pesquisa receitas. Esconde ingredientes. Insiste para provar “só mais uma colher”.</p>
+<p style="color: #4a4a6a; font-size: 16px; font-weight: 400; text-align: left; padding: 12px; line-height: 1.6; margin-bottom: 12px;">Mas, muitas vezes, quanto mais você tenta mudar tudo, maior parece ser a resistência da criança.</p>
+<p style="color: #4a4a6a; font-size: 16px; font-weight: 400; text-align: left; padding: 12px; line-height: 1.6; margin-bottom: 12px;">E isso não significa que você esteja falhando. Talvez o problema seja apenas o ponto de partida.</p></div></div>
+        <div class="section" style="position: relative; background-color: #05751f; padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px);"><div style="position: relative; z-index: 2;"><h2 style="color: #ffffff; font-size: 24px; font-weight: 700; text-align: center; padding: 16px;">Em vez de começar pelo prato ideal, comece pelo prato possível.</h2></div></div>
+        <div class="section" style="position: relative; background-color: #f1e7d7; padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px);"><div style="position: relative; z-index: 2;"><p style="color: #1a1a2e; font-size: 16px; font-weight: 400; text-align: left; padding: 12px; line-height: 1.6;">A criança seletiva geralmente não rejeita um alimento apenas pelo sabor. Ela pode estar reagindo à textura, à temperatura, à cor, ao formato, ao cheiro ou até à maneira como os alimentos aparecem no prato.</p>
+<p style="color: #1a1a2e; font-size: 16px; font-weight: 700; text-align: left; padding: 12px; line-height: 1.6;">Por isso, trocar toda a refeição de uma vez pode parecer uma mudança enorme para ela. O caminho pode ser muito mais simples:</p>
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid; margin-bottom: 16px;">
+        <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">01 Observar</h3>
+        <p style="font-size: 14px; opacity: 0.8; margin: 0;">Mapear o que a criança já aceita sem julgamentos.</p>
+      </div>
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid; margin-bottom: 16px;">
+        <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">02 Entender</h3>
+        <p style="font-size: 14px; opacity: 0.8; margin: 0;">Compreender o que torna aquele alimento seguro e familiar para ela.</p>
+      </div>
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid; margin-bottom: 16px;">
+        <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">03 Fazer</h3>
+        <p style="font-size: 14px; opacity: 0.8; margin: 0;">Realizar a menor mudança possível na apresentação ou no preparo.</p>
+      </div>
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid; margin-bottom: 16px;">
+        <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">04 Repetir</h3>
+        <p style="font-size: 14px; opacity: 0.8; margin: 0;">Garantir essa aproximação constante, sempre sem pressionar.</p>
+      </div>
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid; margin-bottom: 16px;">
+        <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">05 Avançar</h3>
+        <p style="font-size: 14px; opacity: 0.8; margin: 0;">Evoluir gradualmente, respeitando rigorosamente o ritmo da criança.</p>
+      </div>
+<h2 style="color: #05751f; font-size: 24px; font-weight: 700; text-align: center; padding: 16px;">Essa é a proposta do Prato Possível.</h2></div></div>
+        <div class="section" style="position: relative; background-color: #f8f9fa; padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px);"><div style="position: relative; z-index: 2;"><h2 style="color: #1a1a2e; font-size: 32px; font-weight: 700; text-align: center; padding: 16px;">Conheça o Prato Possível</h2>
+<div style="display: flex; justify-content: center; margin-top: 0px; margin-bottom: 0px;"><img src="https://pub-e1f5fdc45b674261b2ccda7b284afbb9.r2.dev/images/be5d7b99-4e23-407c-a45e-7ac5d718f6b5/1786901921_c5fee5c5181c.webp" alt="Imagem" style="width: 70%; height: auto; border-radius: 8px; object-fit: cover;  " /></div>
+<p style="color: #4a4a6a; font-size: 16px; font-weight: 400; text-align: left; padding: 12px;">O Prato Possível é um guia visual e direto ao ponto para ajudar você a ampliar gradualmente as possibilidades alimentares do seu filho a partir daquilo que ele já consegue comer.</p>
+<p style="color: #4a4a6a; font-size: 16px; font-weight: 400; text-align: left; padding: 12px;">Tudo explicado com mapas, exemplos, checklists e orientações que você pode consultar pelo celular no dia a dia.</p>
+<div style="text-align: center; margin-top: 16px; margin-bottom: 16px;">
+        <a href="#oferta" style="background-color: #05751f; color: #ffffff; font-size: 18px; font-weight: 600; text-align: center; padding: 14px 28px; border-radius: 12px; display: inline-block; text-decoration: none; transition: transform 0.2s; cursor: pointer; box-shadow: 0 4px 12px rgba(5, 117, 31, 0.25);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">QUERO CONHECER O PRATO POSSÍVEL</a>
+      </div></div></div>
+        <div class="section" style="position: relative; background-color: #05751f; padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px);"><div style="position: relative; z-index: 2;"><h2 style="color: #ffffff; font-size: 32px; font-weight: 700; text-align: center; padding: 16px;">O Método ACEITA</h2>
+<p style="color: #ffffff; font-size: 16px; font-weight: 400; text-align: left; padding: 12px; margin-bottom: 16px;">Dentro do guia, você conhecerá um caminho simples para não precisar improvisar em todas as refeições:</p>
+
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid; margin-bottom: 16px;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+    <div style="width: 36px; height: 36px; border-radius: 50%; background-color: #05751f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; flex-shrink: 0;">A</div>
+    <h3 style="font-size: 20px; font-weight: 700; margin: 0; color: #05751f;">Analisar o que aceita</h3>
+  </div>
+  <p style="font-size: 14px; opacity: 0.9; margin: 0; line-height: 1.5; color: #4a4a6a;">Você vai mapear os alimentos seguros e identificar padrões de textura, temperatura, formato, cor e apresentação.</p>
+</div>
+
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid; margin-bottom: 16px;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+    <div style="width: 36px; height: 36px; border-radius: 50%; background-color: #05751f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; flex-shrink: 0;">C</div>
+    <h3 style="font-size: 20px; font-weight: 700; margin: 0; color: #05751f;">Começar pequeno</h3>
+  </div>
+  <p style="font-size: 14px; opacity: 0.9; margin: 0; line-height: 1.5; color: #4a4a6a;">Em vez de mudar o prato inteiro, você aprenderá a escolher uma adaptação pequena e mais fácil de tolerar.</p>
+</div>
+
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid; margin-bottom: 16px;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+    <div style="width: 36px; height: 36px; border-radius: 50%; background-color: #05751f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; flex-shrink: 0;">E</div>
+    <h3 style="font-size: 20px; font-weight: 700; margin: 0; color: #05751f;">Experimentar sem pressão</h3>
+  </div>
+  <p style="font-size: 14px; opacity: 0.9; margin: 0; line-height: 1.5; color: #4a4a6a;">Você entenderá por que ver, tocar, cheirar e ajudar no preparo também fazem parte do processo de aceitação.</p>
+</div>
+
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid; margin-bottom: 16px;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+    <div style="width: 36px; height: 36px; border-radius: 50%; background-color: #05751f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; flex-shrink: 0;">I</div>
+    <h3 style="font-size: 20px; font-weight: 700; margin: 0; color: #05751f;">Incluir uma mudança por vez</h3>
+  </div>
+  <p style="font-size: 14px; opacity: 0.9; margin: 0; line-height: 1.5; color: #4a4a6a;">Assim, fica mais fácil perceber o que funcionou e evitar que o alimento pareça completamente diferente para ela.</p>
+</div>
+
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid; margin-bottom: 16px;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+    <div style="width: 36px; height: 36px; border-radius: 50%; background-color: #05751f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; flex-shrink: 0;">T</div>
+    <h3 style="font-size: 20px; font-weight: 700; margin: 0; color: #05751f;">Testar com calma</h3>
+  </div>
+  <p style="font-size: 14px; opacity: 0.9; margin: 0; line-height: 1.5; color: #4a4a6a;">Uma recusa não precisa ser interpretada como fracasso. O contato gradual com o alimento também é progresso.</p>
+</div>
+
+<div style="background-color: #ffffff; color: #1a1a2e; padding: 24px; border-radius: 12px; border-color: #e5e7eb; border-width: 1px; border-style: solid;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+    <div style="width: 36px; height: 36px; border-radius: 50%; background-color: #05751f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; flex-shrink: 0;">A</div>
+    <h3 style="font-size: 20px; font-weight: 700; margin: 0; color: #05751f;">Acompanhar os sinais</h3>
+  </div>
+  <p style="font-size: 14px; opacity: 0.9; margin: 0; line-height: 1.5; color: #4a4a6a;">Você poderá registrar o que foi aceito, tolerado ou recusado e decidir com calma qual deve ser o próximo passo.</p>
+</div></div></div>
+        <div class="section" style="position: relative; background-color: #ffffff; padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px);"><div style="position: relative; z-index: 2;"><h2 style="color: #1a1a2e; font-size: 24px; font-weight: 700; text-align: center; padding: 16px;">Para quem é o Prato Possível?</h2>
+<div style="padding: 16px; background-color: transparent; ">
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 24px; height: 24px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <span style="font-size: 15px; line-height: 1.5; color: #1a1a2e;">Convivem com recusas frequentes nas refeições cotidianas.</span>
+        </div>
+      
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 24px; height: 24px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <span style="font-size: 15px; line-height: 1.5; color: #1a1a2e;">Sentem que a criança come sempre as mesmas coisas.</span>
+        </div>
+      
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 24px; height: 24px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <span style="font-size: 15px; line-height: 1.5; color: #1a1a2e;">Não sabem como apresentar variações de preparo sem aumentar a resistência.</span>
+        </div>
+      
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 24px; height: 24px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <span style="font-size: 15px; line-height: 1.5; color: #1a1a2e;">Buscam orientações práticas direto ao ponto, sem textos excessivamente técnicos.</span>
+        </div>
+      
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 24px; height: 24px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <span style="font-size: 15px; line-height: 1.5; color: #1a1a2e;">Precisam de um caminho claro, simples e amigável para começar.</span>
+        </div>
+      </div></div></div>
+        <div class="section" style="position: relative; background-color: #ffffff; padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px);"><div style="position: relative; z-index: 2;"><h2 style="color: #1a1a2e; font-size: 24px; font-weight: 700; text-align: center; padding: 16px;">Veja o que quem já comprou está falando:</h2>
+<div style="display: flex; justify-content: center;">
+        <div style="position: relative; overflow: hidden; width: 80%; max-width: 80%; border-radius: 8px; ">
+          <div id="carousel_4sf945sfa" style="display: flex; transition: transform 0.5s ease-out;">
+            
+        <img src="https://pub-e1f5fdc45b674261b2ccda7b284afbb9.r2.dev/images/be5d7b99-4e23-407c-a45e-7ac5d718f6b5/1786903288_f515723a2ef0.webp" alt="Slide 1" style="width: 100%; flex-shrink: 0; object-fit: cover; height: auto; border-radius: 8px;" />
+      
+        <img src="https://pub-e1f5fdc45b674261b2ccda7b284afbb9.r2.dev/images/be5d7b99-4e23-407c-a45e-7ac5d718f6b5/1786903299_eba18c9eeac4.webp" alt="Slide 2" style="width: 100%; flex-shrink: 0; object-fit: cover; height: auto; border-radius: 8px;" />
+      
+        <img src="https://pub-e1f5fdc45b674261b2ccda7b284afbb9.r2.dev/images/be5d7b99-4e23-407c-a45e-7ac5d718f6b5/1786903309_6c2f1fc922cd.webp" alt="Slide 3" style="width: 100%; flex-shrink: 0; object-fit: cover; height: auto; border-radius: 8px;" />
+      
+          </div>
+          <button onclick="(function(){var c=document.getElementById('carousel_4sf945sfa');var i=parseInt(c.dataset.index||0);var t=3;i=(i-1+t)%t;c.style.transform='translateX(-'+i*100+'%)';c.dataset.index=i;})();" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background-color: rgba(0,0,0,0.5); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button onclick="(function(){var c=document.getElementById('carousel_4sf945sfa');var i=parseInt(c.dataset.index||0);var t=3;i=(i+1)%t;c.style.transform='translateX(-'+i*100+'%)';c.dataset.index=i;})();" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background-color: rgba(0,0,0,0.5); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+          <div style="position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background-color: rgba(255,255,255,0.5);"></span><span style="width: 8px; height: 8px; border-radius: 50%; background-color: rgba(255,255,255,0.5);"></span><span style="width: 8px; height: 8px; border-radius: 50%; background-color: rgba(255,255,255,0.5);"></span>
+          </div>
+          <script>(function(){var c=document.getElementById('carousel_4sf945sfa');var i=0;var t=3;setInterval(function(){i=(i+1)%t;c.style.transform='translateX(-'+i*100+'%)';c.dataset.index=i;},3000);})();</script>
+        </div>
+      </div></div></div>
+        <div id="oferta" class="section" style="position: relative; background-color: #05751f; padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px);"><div style="position: relative; z-index: 2;"><h2 style="color: #ffffff; font-size: 32px; font-weight: 700; text-align: center; padding: 16px;">Comece com o alimento que seu filho já aceita</h2>
+<div style="background-color: #ffffff; color: #1a1a2e; text-align: center; padding: 32px; border-radius: 16px; border-color: #e5e7eb; border-width: 1px; border-style: solid; text-align: center; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border: 2px solid #e5e7eb; position: relative; overflow: hidden;">
+          
+          
+          <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 16px; color: #1a1a2e;">Material Completo</h3>
+          <p style="font-size: 14px; opacity: 0.7; margin-bottom: 8px;">Pagamento único</p>
+          
+          <div style="margin-bottom: 24px;">
+            <span style="font-size: 48px; font-weight: 800; color: #05751f; line-height: 1;">R$ 10,00</span>
+          </div>
+          <div style="height: 1px; background-color: #e5e7eb; margin: 0 -16px 24px;"></div>
+          <div style="text-align: left; margin-bottom: 24px;">
+            
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 20px; height: 20px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span style="font-size: 15px; line-height: 1.5; font-weight: 600;">Guia Prato Possível</span>
+        </div>
+      
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 20px; height: 20px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span style="font-size: 15px; line-height: 1.5;">Entrega imediata por E-mail e WhatsApp</span>
+        </div>
+      
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 20px; height: 20px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span style="font-size: 15px; line-height: 1.5;">Acesso imediato e vitalício</span>
+        </div>
+
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 20px; height: 20px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span style="font-size: 15px; line-height: 1.5;">Mapa de Substituição Alimentar</span>
+        </div>
+
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 20px; height: 20px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span style="font-size: 15px; line-height: 1.5;">Checklist de Texturas e Temperaturas</span>
+        </div>
+
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 20px; height: 20px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span style="font-size: 15px; line-height: 1.5;">Fichas Práticas de Acompanhamento</span>
+        </div>
+      
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div style="width: 20px; height: 20px; border-radius: 50%; background-color: #22c55e; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span style="font-size: 15px; line-height: 1.5; font-weight: 600; color: #1a1a2e;">Garantia Incondicional de 7 dias</span>
+        </div>
+      
+          </div>
+      <button type="button" data-href="https://pay.lowify.com.br/checkout?product_id=ZLETW7" onclick="event.preventDefault();event.stopImmediatePropagation();window.open('https://pay.lowify.com.br/checkout?product_id=ZLETW7','_blank');return false;" style="display: block; width: 100%; padding: 16px 24px; background-color: #05751f; color: #ffffff; font-size: 16px; font-weight: 600; text-align: center; border-radius: 12px; box-shadow: 0 4px 14px rgba(5, 117, 31, 0.25); border: none; cursor: pointer; animation: pulseBtn 2s infinite;">QUERO ACESSAR O MATERIAL</button>
+        </div></div></div>
+        <div class="section" style="position: relative; background-color: #f8f9fa; padding-top: 24px; padding-bottom: 24px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px);"><div style="position: relative; z-index: 2;"><div style="background-color: #ffffff; padding: 32px; border-radius: 16px; text-align: center; ">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #22c55e20, #22c55e40); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10" stroke="#22c55e" stroke-width="2"></polyline>
+          </svg>
+        </div>
+        <h3 style="font-size: 24px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px;">Garantia de 7 dias</h3>
+        <p style="font-size: 14px; color: #1a1a2e; opacity: 0.8; margin-bottom: 20px; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.6;">Se você não ficar satisfeito, devolvemos seu dinheiro.</p>
+        <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+          
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span style="font-size: 14px; color: #1a1a2e;">Sem burocracia</span>
+        </div>
+      
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span style="font-size: 14px; color: #1a1a2e;">Reembolso total</span>
+        </div>
+      
+        </div>
+      </div>
+<div style="background-color: #ffffff; padding: 24px; border-radius: 12px; ">
+        <h3 style="font-size: 24px; font-weight: 700; color: #1a1a2e; margin-bottom: 24px; text-align: center;">Perguntas Frequentes</h3>
+        
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 0;">
+          <button onclick="(function(){var c=document.getElementById('faq_kwqzc6eor_0');c.style.display=c.style.display==='none'?'block':'none';var i=document.getElementById('faq_kwqzc6eor_icon_0');i.style.transform=c.style.display==='none'?'rotate(0deg)':'rotate(180deg)';})();" style="width: 100%; padding: 20px 0; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left;">
+            <span style="font-size: 16px; font-weight: 500; color: #1a1a2e;">Como funciona o acesso ao conteúdo após a compra?</span>
+            <svg id="faq_kwqzc6eor_icon_0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" style="transition: transform 0.3s; flex-shrink: 0;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq_kwqzc6eor_0" style="display: none; padding: 0 0 20px 0;">
+            <p style="font-size: 14px; color: #1a1a2e; opacity: 0.8; line-height: 1.6; margin: 0;">Você recebe o acesso imediatamente no e-mail, com todos os arquivos em PDF para baixar e usar na hora.</p>
+          </div>
+        </div>
+      
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 0;">
+          <button onclick="(function(){var c=document.getElementById('faq_kwqzc6eor_1');c.style.display=c.style.display==='none'?'block':'none';var i=document.getElementById('faq_kwqzc6eor_icon_1');i.style.transform=c.style.display==='none'?'rotate(0deg)':'rotate(180deg)';})();" style="width: 100%; padding: 20px 0; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left;">
+            <span style="font-size: 16px; font-weight: 500; color: #1a1a2e;">Tenho garantia caso eu não goste do material?</span>
+            <svg id="faq_kwqzc6eor_icon_1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" style="transition: transform 0.3s; flex-shrink: 0;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq_kwqzc6eor_1" style="display: none; padding: 0 0 20px 0;">
+            <p style="font-size: 14px; color: #1a1a2e; opacity: 0.8; line-height: 1.6; margin: 0;">Sim. Você tem 7 dias para testar tudo e pedir reembolso total, sem justificar.</p>
+          </div>
+        </div>
+      
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 0;">
+          <button onclick="(function(){var c=document.getElementById('faq_kwqzc6eor_2');c.style.display=c.style.display==='none'?'block':'none';var i=document.getElementById('faq_kwqzc6eor_icon_2');i.style.transform=c.style.display==='none'?'rotate(0deg)':'rotate(180deg)';})();" style="width: 100%; padding: 20px 0; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left;">
+            <span style="font-size: 16px; font-weight: 500; color: #1a1a2e;">O conteúdo funciona para bebês, crianças pequenas e maiores?</span>
+            <svg id="faq_kwqzc6eor_icon_2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" style="transition: transform 0.3s; flex-shrink: 0;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq_kwqzc6eor_2" style="display: none; padding: 0 0 20px 0;">
+            <p style="font-size: 14px; color: #1a1a2e; opacity: 0.8; line-height: 1.6; margin: 0;">Sim. As orientações podem ser adaptadas para bebês, crianças pequenas e crianças maiores, sempre respeitando a fase e o ritmo de cada criança.</p>
+          </div>
+        </div>
+      
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 0;">
+          <button onclick="(function(){var c=document.getElementById('faq_kwqzc6eor_3');c.style.display=c.style.display==='none'?'block':'none';var i=document.getElementById('faq_kwqzc6eor_icon_3');i.style.transform=c.style.display==='none'?'rotate(0deg)':'rotate(180deg)';})();" style="width: 100%; padding: 20px 0; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left;">
+            <span style="font-size: 16px; font-weight: 500; color: #1a1a2e;">Posso começar a aplicar mesmo se meu filho estiver comendo muito pouco agora?</span>
+            <svg id="faq_kwqzc6eor_icon_3" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" style="transition: transform 0.3s; flex-shrink: 0;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq_kwqzc6eor_3" style="display: none; padding: 0 0 20px 0;">
+            <p style="font-size: 14px; color: #1a1a2e; opacity: 0.8; line-height: 1.6; margin: 0;">Sim. O material foi pensado exatamente para começar do ponto atual, usando os alimentos que a criança já aceita como base para melhorar a alimentação de forma gradual e segura.</p>
+          </div>
+        </div>
+      
+      </div></div></div>
+
+        <div class="section" style="position: relative; background-color: #f1e7d7; padding-top: 32px; padding-bottom: 32px; padding-left: 16px; padding-right: 16px; margin-left: calc(-1 * 20px); margin-right: calc(-1 * 20px); width: calc(100% + 2 * 20px); text-align: center; margin-bottom: 0;"><div style="position: relative; z-index: 2;">
+          <h2 style="color: #1a1a2e; font-size: 28px; font-weight: 700; text-align: center; margin-bottom: 12px; line-height: 1.3;">Sua hora da refeição pode ser mais leve</h2>
+          <p style="color: #4a4a6a; font-size: 16px; font-weight: 400; text-align: center; padding: 0 12px; line-height: 1.6; margin-bottom: 24px;">Não perca tempo improvisando e brigando à mesa. Dê o primeiro passo para transformar a alimentação do seu filho de forma gradual e segura.</p>
+          <div style="text-align: center;">
+            <a href="#oferta" style="background-color: #05751f; color: #ffffff; font-size: 18px; font-weight: 600; text-align: center; padding: 14px 28px; border-radius: 12px; display: inline-block; text-decoration: none; transition: transform 0.2s; cursor: pointer; box-shadow: 0 4px 12px rgba(5, 117, 31, 0.25);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">QUERO GARANTIR O MATERIAL COMPLETO</a>
+          </div>
+        </div></div>
+
+        <div style="text-align: center; padding: 24px 16px; color: #4a4a6a; font-size: 12px; opacity: 0.8; margin-top: 16px;">
+          <p>&copy; 2026 Prato Possível. Todos os direitos reservados.</p>
+        </div>
+        </div>
+    </div>
+    
+    
+    
+  <script>
+    (function() {
+      try {
+        var STORAGE_KEY = '_lowify_utm_params';
+        var trackingKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 
+                           'utm_id', 'fbclid', 'gclid', 'ref', 'src', 'sck', 'xcod', 'ttclid', 'li_fat_id'];
+        
+        // Function to get stored UTMs from localStorage
+        function getStoredUtms() {
+          try {
+            var stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : {};
+          } catch(e) { return {}; }
+        }
+        
+        // Function to save UTMs to localStorage
+        function saveUtms(params) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(params));
+          } catch(e) {}
+        }
+        
+        // Capture UTMs from the real page URL.
+        // IMPORTANT: published pages are rendered inside an iframe via srcDoc,
+        // so window.location.search inside the iframe is usually empty.
+        // We must fallback to the top/parent URL (same-origin) or referrer.
+        function getEffectiveSearch() {
+          try {
+            var s = (window.location && window.location.search) ? window.location.search : '';
+            if (s) return s;
+          } catch(e) {}
+
+          // Try top (best) then parent
+          try {
+            if (window.top && window.top !== window && window.top.location) {
+              var ts = window.top.location.search || '';
+              if (ts) return ts;
+            }
+          } catch(e) {}
+
+          try {
+            if (window.parent && window.parent !== window && window.parent.location) {
+              var ps = window.parent.location.search || '';
+              if (ps) return ps;
+            }
+          } catch(e) {}
+
+          // Last resort: parse referrer
+          try {
+            if (document.referrer) {
+              var refUrl = new URL(document.referrer);
+              return refUrl.search || '';
+            }
+          } catch(e) {}
+
+          return '';
+        }
+
+        var currentParams = getEffectiveSearch();
+        var urlParams = new URLSearchParams(currentParams || '');
+        var newUtmParams = {};
+        
+        urlParams.forEach(function(value, key) {
+          // Only capture if value is not empty
+          if (value && value.trim() !== '') {
+            var lowerKey = key.toLowerCase();
+            if (key.startsWith('utm_') || trackingKeys.includes(lowerKey)) {
+              newUtmParams[key] = value;
+            }
+          }
+        });
+        
+        // Merge with stored UTMs (new params override old ones)
+        var storedUtms = getStoredUtms();
+        var utmParams = {};
+        
+        // First add stored params (only non-empty)
+        for (var k in storedUtms) {
+          if (storedUtms[k] && storedUtms[k].trim() !== '') {
+            utmParams[k] = storedUtms[k];
+          }
+        }
+        
+        // Then override with new params from URL (only non-empty)
+        for (var k in newUtmParams) {
+          if (newUtmParams[k] && newUtmParams[k].trim() !== '') {
+            utmParams[k] = newUtmParams[k];
+          }
+        }
+        
+        // Save merged params back to localStorage
+        if (Object.keys(utmParams).length > 0) {
+          saveUtms(utmParams);
+        }
+        
+        // If no tracking params found, exit
+        if (Object.keys(utmParams).length === 0) return;
+        
+        // Function to append params to a URL (FORCE override existing params)
+        function appendParamsToUrl(url) {
+          if (!url || url === '#' || url.startsWith('javascript:')) return url;
+          
+          try {
+            var urlObj = new URL(url, window.location.origin);
+            
+            // FORCE override - always set our UTMs, replacing any existing values
+            // This ensures our tracked UTMs override "organic" or empty values
+            for (var key in utmParams) {
+              var val = utmParams[key];
+              if (val && val.trim() !== '') {
+                // Always override - remove existing and set new
+                urlObj.searchParams.delete(key);
+                urlObj.searchParams.set(key, val);
+              }
+            }
+            
+            // Also remove any empty UTM params that might be in the URL
+            var keysToCheck = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+            keysToCheck.forEach(function(k) {
+              var existing = urlObj.searchParams.get(k);
+              // Remove if empty, "organic" (default), or not in our tracked params
+              if (existing !== null && (existing === '' || existing === 'organic') && !utmParams[k]) {
+                urlObj.searchParams.delete(k);
+              }
+            });
+            
+            return urlObj.toString();
+          } catch(e) {
+            // If URL parsing fails, we need to handle manually
+            // First, try to remove existing UTM params from the URL
+            var cleanUrl = url;
+            var trackingToReplace = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id'];
+            trackingToReplace.forEach(function(param) {
+              // Remove param=value& or &param=value or ?param=value
+              cleanUrl = cleanUrl.replace(new RegExp('[?&]' + param + '=[^&]*', 'gi'), '');
+            });
+            // Clean up any double && or trailing ?
+            cleanUrl = cleanUrl.replace(/&&/g, '&').replace(/?&/g, '?').replace(/?$/g, '').replace(/&$/g, '');
+            
+            // Now append our params
+            var paramsToAdd = [];
+            for (var k in utmParams) {
+              var v = utmParams[k];
+              if (v && v.trim() !== '') {
+                paramsToAdd.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+              }
+            }
+            if (paramsToAdd.length === 0) return cleanUrl || url;
+            var separator = cleanUrl.includes('?') ? '&' : '?';
+            return cleanUrl + separator + paramsToAdd.join('&');
+          }
+        }
+        
+        // Process all links on page load
+        function processLinks() {
+          var links = document.querySelectorAll('a[href]');
+          links.forEach(function(link) {
+            var href = link.getAttribute('href');
+            if (href && href !== '#' && !href.startsWith('javascript:') && !href.startsWith('#')) {
+              link.setAttribute('href', appendParamsToUrl(href));
+            }
+          });
+        }
+        
+        // Run on DOMContentLoaded
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', processLinks);
+        } else {
+          processLinks();
+        }
+        
+        // Also observe for dynamically added links (popups, etc)
+        var observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            mutation.addedNodes.forEach(function(node) {
+              if (node.nodeType === 1) {
+                if (node.tagName === 'A' && node.hasAttribute('href')) {
+                  var href = node.getAttribute('href');
+                  if (href && href !== '#' && !href.startsWith('javascript:') && !href.startsWith('#')) {
+                    node.setAttribute('href', appendParamsToUrl(href));
+                  }
+                }
+                // Check child links
+                var childLinks = node.querySelectorAll ? node.querySelectorAll('a[href]') : [];
+                childLinks.forEach(function(link) {
+                  var href = link.getAttribute('href');
+                  if (href && href !== '#' && !href.startsWith('javascript:') && !href.startsWith('#')) {
+                    link.setAttribute('href', appendParamsToUrl(href));
+                  }
+                });
+              }
+            });
+          });
+        });
+        
+        observer.observe(document.body || document.documentElement, { 
+          childList: true, 
+          subtree: true 
+        });
+        
+        // ===== NAVIGATION INTERCEPTORS (window.open / location / inline onclick / forms) =====
+        // Goal: pass UTMs even when navigation is triggered by JS (buttons, custom HTML, etc.)
+
+        // Intercept window.open (works in most browsers)
+        try {
+          var originalWindowOpen = window.open;
+          if (originalWindowOpen) {
+            window.open = function(url, target, features) {
+              if (url && typeof url === 'string') {
+                url = appendParamsToUrl(url);
+              }
+              return originalWindowOpen.call(window, url, target, features);
+            };
+          }
+        } catch(e) {}
+
+        // Intercept Location.assign/replace at the prototype level (more compatible than overwriting instance methods)
+        try {
+          var locProto = Object.getPrototypeOf(window.location);
+          if (locProto) {
+            if (typeof locProto.assign === 'function') {
+              var originalAssign = locProto.assign;
+              locProto.assign = function(url) {
+                if (url && typeof url === 'string') {
+                  url = appendParamsToUrl(url);
+                }
+                return originalAssign.call(this, url);
+              };
+            }
+            if (typeof locProto.replace === 'function') {
+              var originalReplace = locProto.replace;
+              locProto.replace = function(url) {
+                if (url && typeof url === 'string') {
+                  url = appendParamsToUrl(url);
+                }
+                return originalReplace.call(this, url);
+              };
+            }
+          }
+        } catch(e) {}
+
+        // Best-effort intercept for location.href setter (some browsers forbid redefining)
+        try {
+          var proto = Object.getPrototypeOf(window.location);
+          var hrefDescriptor = proto ? Object.getOwnPropertyDescriptor(proto, 'href') : null;
+          if (!hrefDescriptor) {
+            hrefDescriptor = Object.getOwnPropertyDescriptor(Location.prototype, 'href');
+          }
+          if (hrefDescriptor && hrefDescriptor.set) {
+            var originalHrefSetter = hrefDescriptor.set;
+            Object.defineProperty(hrefDescriptor === (proto && Object.getOwnPropertyDescriptor(proto, 'href')) ? proto : Location.prototype, 'href', {
+              get: hrefDescriptor.get,
+              set: function(url) {
+                if (url && typeof url === 'string') {
+                  url = appendParamsToUrl(url);
+                }
+                return originalHrefSetter.call(this, url);
+              },
+              configurable: true
+            });
+          }
+        } catch(e) {}
+
+        function patchInlineOnclick(el) {
+          try {
+            if (!el || !el.getAttribute) return;
+            var onclick = el.getAttribute('onclick');
+            if (!onclick) return;
+
+            // Replace any hardcoded URLs inside onclick="..." with UTM-appended versions.
+            // Works for both single and double quotes inside the attribute.
+            // NOTE: do not include the backtick char in this regex because this script is embedded in a JS template literal.
+            var replaced = onclick.replace(/(https?://[^s'"<>]+)(?![^s]*))/g, function(u) {
+              return appendParamsToUrl(u);
+            });
+
+            if (replaced !== onclick) {
+              el.setAttribute('onclick', replaced);
+            }
+          } catch(e) {}
+        }
+
+        function patchFormAction(form) {
+          try {
+            if (!form) return;
+            var action = form.getAttribute('action');
+            if (action) form.setAttribute('action', appendParamsToUrl(action));
+
+            // Also handle <button formaction="...">
+            var btns = form.querySelectorAll ? form.querySelectorAll('[formaction]') : [];
+            btns.forEach(function(b) {
+              var fa = b.getAttribute('formaction');
+              if (fa) b.setAttribute('formaction', appendParamsToUrl(fa));
+            });
+          } catch(e) {}
+        }
+
+        // Capture-phase click patching (runs before inline onclick and most listeners)
+        document.addEventListener('click', function(e) {
+          try {
+            var node = e.target;
+            while (node && node !== document.body) {
+              // Anchor: patch right before navigation
+              if (node.tagName === 'A' && node.getAttribute) {
+                var href = node.getAttribute('href');
+                if (href && href !== '#' && !href.startsWith('javascript:') && !href.startsWith('#')) {
+                  node.setAttribute('href', appendParamsToUrl(href));
+                }
+                patchInlineOnclick(node);
+                break;
+              }
+
+              // Buttons / custom clickable elements
+              if (node.getAttribute) {
+                // data-href style navigation
+                var dataHref = node.getAttribute('data-href') || node.getAttribute('data-url') || node.getAttribute('data-link');
+                if (dataHref) {
+                  var patched = appendParamsToUrl(dataHref);
+                  node.setAttribute('data-href', patched);
+                  node.setAttribute('data-url', patched);
+                  node.setAttribute('data-link', patched);
+                }
+
+                // inline onclick with hardcoded URL
+                patchInlineOnclick(node);
+
+                // if inside a form, patch form action too
+                var form = node.closest ? node.closest('form') : null;
+                if (form) patchFormAction(form);
+              }
+
+              node = node.parentElement;
+            }
+          } catch(err) {}
+        }, true);
+
+        // Patch on submit too (covers Enter-to-submit, programmatic submits, etc)
+        document.addEventListener('submit', function(e) {
+          try { patchFormAction(e.target); } catch(err) {}
+        }, true);
+        
+      } catch(e) { console.warn('UTM passthrough error:', e); }
+    })();
+  </script>
+      <script>
+        (function() {
+          try {
+            function updateTimer() {
+              var timerEl = document.getElementById('urgency-timer');
+              if (timerEl) {
+                var today = new Date();
+                var dd = String(today.getDate()).padStart(2, '0');
+                var mm = String(today.getMonth() + 1).padStart(2, '0');
+                var yyyy = today.getFullYear();
+                timerEl.textContent = dd + '/' + mm + '/' + yyyy;
+              }
+            }
+            updateTimer();
+          } catch(e) { console.warn('Urgency timer error:', e); }
+        })();
+      </script>
+    
+</body>
+</html>
